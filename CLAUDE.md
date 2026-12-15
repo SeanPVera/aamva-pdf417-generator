@@ -449,6 +449,18 @@ Fields use 3-character codes (e.g., `DAA`, `DCS`, `DAB`). These are standardized
 information) is optional on `"04"`–`"10"`. All three were added after decoded cards were found
 carrying them.
 
+### CDS 2026 worked example (Annex D.13) errata
+
+`src/core/conformance/v12-d13-example.json` is the standard's Virginia example,
+rebuilt by `scripts/research/build-v12-d13-example.py`. Do not "fix" the encoder
+to match the printed page: the printed `SIG` is an 88-character ASCII85 of a
+70-byte DER signature (B.6.2.1 requires raw r||s, exactly 80 characters) and does
+not verify against the printed test key; the printed header bytes say `12` while
+the bullet list says `11`; and the printed directory (DL length 0480) only
+balances with `DAK` padded by one trailing space. The example's `SCV` lists
+neither `SIG` nor `SCV`, so the validator treats both as implicitly signed and
+only rejects them when declared unsigned.
+
 ### Subfiles and the header directory
 
 A payload is a header, then a directory of N 10-byte entries, then N subfiles.
