@@ -73,8 +73,12 @@ describe("CDS 2026 Annex D.13 worked example (corrected, see fixture notes)", ()
     const base = { SIG: "!".repeat(80), DAQ: "1", DCF: "2" };
     expect(validateSignatureElements({ ...base, SCV: "DAQ;DCF" })).toBeUndefined();
     expect(validateSignatureElements({ ...base, SCV: "SIG,SCV,DAQ;DCF" })).toBeUndefined();
-    expect(validateSignatureElements({ ...base, SCV: "DAQ;DCF,SCV" })).toMatch(/always signed/);
-    expect(validateSignatureElements({ ...base, SCV: "DAQ;DCF,SIG" })).toMatch(/always signed/);
+    expect(validateSignatureElements({ ...base, SCV: "DAQ;DCF,SCV" })).toMatch(
+      /cannot declare SCV or SIG as unsigned/
+    );
+    expect(validateSignatureElements({ ...base, SCV: "DAQ;DCF,SIG" })).toMatch(
+      /cannot declare SCV or SIG as unsigned/
+    );
     expect(validateSignatureElements({ ...base, SCV: "DAQ;" })).toMatch(/omits.*DCF/);
   });
 });

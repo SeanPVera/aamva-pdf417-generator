@@ -71,11 +71,11 @@ export function validateSignatureElements(elements: Record<string, string>): str
     decodeSignatureAscii85(elements.SIG!);
     if (!hasCoverage) return undefined;
     const { signed, unsigned } = parseSignatureCoverage(elements.SCV!);
-    // B.6.2.2(c) always signs SCV, and B.6.2.1 always signs SIG as its zeroed
-    // placeholder, so neither may be declared unsigned. They may be listed as
-    // signed or left out: the standard's own D.13 example lists neither.
+    // B.6.2.2(c) always signs SCV, and B.6.2.1 always signs SIG's zeroed
+    // placeholder. CDS 2026 D.13 leaves both out of its declaration, so absence
+    // means signed; declaring either unsigned contradicts the standard.
     if (unsigned.includes("SCV") || unsigned.includes("SIG"))
-      return "SCV and SIG are always signed and cannot be declared unsigned";
+      return "SCV cannot declare SCV or SIG as unsigned";
     const declared = new Set([...signed, ...unsigned, "SIG", "SCV"]);
     const present = Object.keys(elements).filter((code) => /^[A-Z]{2}[A-Z0-9]$/.test(code));
     const missing = present.filter((code) => !declared.has(code));
