@@ -224,6 +224,8 @@ export function generateAAMVAPayload(
       // would — silently rewrites data whose meaning we do not know.
       const isOpaque = field.subfile === "jurisdiction" || field.opaque === true;
       // CDS 2026 D.12.5 spells the "data not available" sentinel in lower case.
+      // Only that exact spelling is kept as written: "UNAVL" or "Unavl" is
+      // ordinary text and is upper-cased like any other value.
       const isUnavailableSentinel = version === "12" && val.replace(/^ +| +$/g, "") === "unavl";
       if (
         !isOpaque &&
@@ -357,8 +359,9 @@ export function generateAAMVAPayload(
       // rejected the value while the encoder still wrote the old one.
       if (field.maxLength !== undefined && width > field.maxLength) width = field.maxLength;
       // A CDS 2026 D.12.5 sentinel ("NONE", "unavl") is not a postal code to
-      // zero-fill. Observed issuer profiles keep their own recorded widths.
-      if (version === "12" && field.code === "DAK" && ["NONE", "unavl"].includes(val)) width = 0;
+      // zero-fill. An observed issuer profile keeps its own recorded width.
+      if (!observed && version === "12" && field.code === "DAK" && ["NONE", "unavl"].includes(val))
+        width = 0;
       if (width > val.length) {
         // "If the trailing portion of the postal code in the U.S. is not
         // known, zeros will be used to fill the trailing set of numbers up to

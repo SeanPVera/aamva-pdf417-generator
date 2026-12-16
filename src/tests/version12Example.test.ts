@@ -25,6 +25,8 @@ describe("CDS 2026 Annex D.13 worked example (corrected, see fixture notes)", ()
       ["ZV", example.directory.ZV.offset, example.directory.ZV.length, false]
     ]);
     expect(example.payload.slice(0, 21)).toBe("@\n\x1e\rANSI 636000120002");
+    // The printed directory only balances with DAK's one-space pad.
+    expect(example.payload).toContain("DAK232690000 \n");
   });
 
   it("decodes every printed element, including the jurisdiction subfile", () => {
