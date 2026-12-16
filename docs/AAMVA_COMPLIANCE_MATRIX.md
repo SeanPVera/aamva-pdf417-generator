@@ -9,6 +9,7 @@ On November 19, 2026, 42 external reference layouts pass byte comparisons across
 | Public observation intake | 68 retained raw payloads, an anonymized Maryland observation and additional hash-only exclusions | Source defects remain visible and excluded from passing claims |
 | Version 12 | 2026 active fields, DL/ID applicability, Latin-1 wire bytes, SIG/SCV handling | Zero independently sourced issuer v12 references |
 | Independent normative oracle | Python-built v12 DL and ID expectations for every jurisdiction | Synthetic standards evidence |
+| Standard's worked example | CDS 2026 Annex D.13 rebuilt in Python: printed directory reproduced, B.6.2 canonical string matched, signature verified with the published test key | The printed SIG is DER and does not verify, so the vector carries a regenerated raw signature; synthetic Virginia layout, not an issued credential |
 | Rendered symbols | ZXing read-back for corpus fixtures, default strict profiles, and all 110 v12 expectations | Ideal digital images; no device or printed-card certification |
 | Signatures | P-256/SHA-256, 64-byte raw signatures, 80-character ASCII85, full and partial coverage | Caller-supplied key only; issuer certificate trust remains external |
 | Legacy decoding | v01 headers, observed separator, prefix space, directory drift, recorded source diagnostics | Strict validation preserves malformed-source rejection |
