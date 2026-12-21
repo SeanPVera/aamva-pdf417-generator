@@ -1,0 +1,31 @@
+{
+  "tier": "published-example-corrected",
+  "source": "scripts/research/build-v12-d13-example.py",
+  "standard": "https://www.aamva.org/getmedia/feab821e-baa5-4524-b865-3eb172b51acd/2026-DLID-Card-Design-Standard.pdf",
+  "section": "CDS 2026 Annex D.13, with B.6.2.1-B.6.2.2 signature rules",
+  "scope": "Synthetic example printed in the standard (Virginia layout, test key). Not an issued credential and not evidence of Virginia's v12 adoption.",
+  "corrections": [
+    "SIG regenerated as raw r||s (80 ASCII85 characters) with the printed test key; the printed value is DER and does not verify.",
+    "DAK carries one trailing pad space, the only reading under which the printed directory (DL length 0480, ZV offset 0521) balances.",
+    "Header version is 12 as in the printed bytes; the printed bullet list says 11."
+  ],
+  "printedSignature": {
+    "ascii85": "0LPsb->]Ef(>\"<\"rNY8;H,hIADuQ&*hL;sFRPbf#+Ao<$![)MEi8?Men4J:M-IE>\\N6qCaM0*f3<c;+$0-[Q7DAr",
+    "length": 88,
+    "decodedBytes": 70,
+    "decodedPrefixHex": "30440220"
+  },
+  "testPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZC3Vp4GXzj71K3vZfkAf6ZJyoetm\nh3qDf1YtOfV5aIKoz3M15aooGM26xFh7jz551PoVmX623g+mLqI3HbFXBA==\n-----END PUBLIC KEY-----",
+  "directory": {
+    "DL": {
+      "offset": 41,
+      "length": 480
+    },
+    "ZV": {
+      "offset": 521,
+      "length": 8
+    }
+  },
+  "canonical": "@\n\u001e\rANSI 636000120002DL00410480ZV05210008DLDAQT64235789\nDCSSAMPLE\nDDEN\nDACMICHAEL\nDDFN\nDADJOHN\nDDGN\nDCUJR\nDCAD\nDCBK\nDCDPH\nDBD06062022\nDBB06062006\nDBA06062027\nDBC1\nDAU068 in\nDAYBRO\nDAG2300 WEST BROAD STREET\nDAIRICHMOND\nDAJVA\nDAK232690000 \nDCGUSA\nDCK123456789\nDDAF\nDDB06062018\nDDJ06062027\nDDD1\nSCVDAQ,DCS,DDE,DAC,DDF,DAD,DDG,DCU,DCA,DCB,DCD,DBD,DBB,DBA,DBC,DAU,DAY,DAG,DAI,DAJ,DAK,DCG,DCK,DDA,DDB,DDJ,DDD,ZVA;DCF\nSIG00000000000000000000000000000000000000000000000000000000000000000000000000000000\rZVZVA01\r",
+  "payload": "@\n\u001e\rANSI 636000120002DL00410480ZV05210008DLDAQT64235789\nDCSSAMPLE\nDDEN\nDACMICHAEL\nDDFN\nDADJOHN\nDDGN\nDCUJR\nDCAD\nDCBK\nDCDPH\nDBD06062022\nDBB06062006\nDBA06062027\nDBC1\nDAU068 in\nDAYBRO\nDAG2300 WEST BROAD STREET\nDAIRICHMOND\nDAJVA\nDAK232690000 \nDCF2424244747474786102204\nDCGUSA\nDCK123456789\nDDAF\nDDB06062018\nDDJ06062027\nDDD1\nSCVDAQ,DCS,DDE,DAC,DDF,DAD,DDG,DCU,DCA,DCB,DCD,DBD,DBB,DBA,DBC,DAU,DAY,DAG,DAI,DAJ,DAK,DCG,DCK,DDA,DDB,DDJ,DDD,ZVA;DCF\nSIGfR#td!KJe*6cu`%HcgIEAT[`O_hbhI/H2#)iL^1UJTrFsB)q17_!=k47RLVnok8=CSti/bGt/TmJ66te\rZVZVA01\r"
+}
