@@ -719,10 +719,17 @@ const V11_BASE_FIELDS: AAMVAField[] = [
 const V12_FIELDS: AAMVAField[] = [
   ...V11_BASE_FIELDS.map((field): AAMVAField => {
     if (field.code === "DAD") return { ...field, required: true };
+    // D.12.5: a mandatory element with no data is "NONE"; unavailable data is
+    // "unavl". Free-text elements already accept both; the postal-code format
+    // check would otherwise reject them.
+    if (field.code === "DAK") return { ...field, allowedSentinels: ["NONE", "unavl"] };
     if (field.code === "DCG")
       return { ...field, options: [{ value: "USA", label: "USA - United States" }] };
+    // Table D.3 (l.) and the D.13 example write the unit in lower case ("073 in",
+    // "181 cm", "068 in"). Upper case stays valid because default generation
+    // upper-cases ordinary strings; mixed case such as "In" is still rejected.
     if (field.code === "DAU")
-      return { ...field, fixedLength: 6, pattern: "^(?:[0-9]{3} IN|[0-9]{3} CM)$" };
+      return { ...field, fixedLength: 6, pattern: "^[0-9]{3} (?:in|cm|IN|CM)$" };
     if (["DDK", "DDL", "DDD"].includes(field.code))
       return { ...field, options: [{ value: "1", label: "1 - Present" }] };
     if (field.code === "DAW") return { ...field, fixedLength: 3, pattern: "^[0-9]{3}$" };

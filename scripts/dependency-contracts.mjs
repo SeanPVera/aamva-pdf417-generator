@@ -30,11 +30,18 @@ function scratch(t) {
 }
 
 test("minimatch bounds optimization expansion and retains ordinary matches", () => {
-  const matcher = new Minimatch(Array(12).fill("**/../segment/leaf").join("/"), {
-    optimizationLevel: 2,
-    braceExpandMax: 64
-  });
-  assert.ok(matcher.set.length <= 64);
+  // minimatch >= 11.0.8 enforces braceExpandMax by throwing instead of
+  // truncating the expansion, so either outcome keeps the expansion bounded.
+  try {
+    const matcher = new Minimatch(Array(12).fill("**/../segment/leaf").join("/"), {
+      optimizationLevel: 2,
+      braceExpandMax: 64
+    });
+    assert.ok(matcher.set.length <= 64);
+  } catch (error) {
+    assert.ok(error instanceof RangeError, String(error));
+    assert.match(error.message, /too many patterns/);
+  }
   assert.equal(new Minimatch("**/*.{js,ts}", { dot: true }).match("nested/.hidden.ts"), true);
   assert.equal(new Minimatch("**/*.ts").match("nested/file.js"), false);
 });
